@@ -4,6 +4,12 @@ import "@fontsource/roboto-slab/latin-ext-400.css";
 import "@fontsource/roboto-slab/latin-700.css";
 import "@fontsource/roboto-slab/latin-ext-700.css";
 import "../styles/global.css";
+// Te same pliki co w CSS powyżej (Vite nadaje im ten sam adres). Preload = pobieranie od razu,
+// równolegle ze stylami, więc font jest gotowy przed pierwszym rysowaniem i tekst nie „skacze” (CLS).
+import fontLatin400 from "@fontsource/roboto-slab/files/roboto-slab-latin-400-normal.woff2?url";
+import fontLatin700 from "@fontsource/roboto-slab/files/roboto-slab-latin-700-normal.woff2?url";
+import fontLatinExt400 from "@fontsource/roboto-slab/files/roboto-slab-latin-ext-400-normal.woff2?url";
+import fontLatinExt700 from "@fontsource/roboto-slab/files/roboto-slab-latin-ext-700-normal.woff2?url";
 
 import Analytics from "../components/Analytics.astro";
 import SiteFooter from "../components/SiteFooter.astro";
@@ -23,6 +29,7 @@ const t = getDictionary(Astro.currentLocale);
 const { title, description = t.meta.defaultDescription } = Astro.props;
 const fullTitle = title ? `${title} | ${t.meta.siteName}` : t.meta.siteName;
 const canonical = new URL(pagePath(Astro.url.pathname), SITE.url);
+const FONT_PRELOADS = [fontLatin400, fontLatin700, fontLatinExt400, fontLatinExt700];
 const MAIN_ID = "tresc";
 // Analityka tylko w buildzie na Vercelu (szczegóły w components/Analytics.astro)
 const isVercelBuild = process.env["VERCEL"] === "1";
@@ -33,6 +40,9 @@ const isVercelBuild = process.env["VERCEL"] === "1";
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {FONT_PRELOADS.map((href) => (
+      <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
+    ))}
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
