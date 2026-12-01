@@ -1,0 +1,59 @@
+---
+/** Ramka przykładu na stronie /design-system: nazwa wariantu, podgląd i kod użycia. */
+interface Props {
+  title: string;
+  /** Jak użyć komponentu w kodzie (pokazywane pod podglądem). */
+  code?: string;
+}
+
+const { title, code } = Astro.props;
+---
+
+<figure class="ds-example">
+  <figcaption class="ds-example__title">{title}</figcaption>
+  <div class="ds-example__preview">
+    <slot />
+  </div>
+  {code && <pre class="ds-example__code"><code>{code}</code></pre>}
+</figure>
+
+<style>
+  .ds-example {
+    display: grid;
+    border: 1px solid var(--tk-border);
+    border-radius: var(--tk-radius-md);
+    overflow: hidden;
+  }
+
+  .ds-example__title {
+    padding: var(--tk-space-2) var(--tk-space-4);
+    border-bottom: 1px solid var(--tk-border);
+    color: var(--tk-text-muted);
+    font-size: var(--tk-text-sm);
+  }
+
+  .ds-example__preview {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--tk-space-4);
+    padding: var(--tk-space-5) var(--tk-space-4);
+  }
+
+  /* Komponenty blokowe (karta, lista) zajmują całą szerokość podglądu */
+  .ds-example__preview > :global(*) {
+    max-width: 100%;
+  }
+
+  /* Kod się zawija zamiast przewijać: czytelny przy 320 px i bez pułapek dla klawiatury */
+  .ds-example__code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin: 0;
+    padding: var(--tk-space-3) var(--tk-space-4);
+    background-color: var(--tk-surface);
+    border-top: 1px solid var(--tk-border);
+    font-family: ui-monospace, monospace;
+    font-size: var(--tk-text-sm);
+  }
+</style>

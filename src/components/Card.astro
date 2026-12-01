@@ -1,0 +1,23 @@
+---
+/** Wyróżnione pole na tle --tk-surface. */
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"div">;
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<div class:list={["card", className]} {...rest}>
+  <slot />
+</div>
+
+<style>
+  .card {
+    display: grid;
+    gap: var(--tk-space-4);
+    padding: var(--tk-space-5);
+    background-color: var(--tk-surface);
+    border: 1px solid var(--tk-border);
+    border-radius: var(--tk-radius-lg);
+  }
+</style>

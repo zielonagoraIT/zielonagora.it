@@ -1,0 +1,102 @@
+---
+/** Typografia, odstępy i promienie: wartości z tokens.css, podgląd na żywo. */
+import { parseRootTokens } from "../../lib/css-tokens";
+import tokensCss from "../../styles/tokens.css?raw";
+
+const tokens = parseRootTokens(tokensCss);
+const byPrefix = (prefix: string) =>
+  [...tokens.entries()]
+    .filter(([name]) => name.startsWith(prefix))
+    .map(([name, value]) => ({ name, value }));
+
+const textSizes = byPrefix("--tk-text-");
+const spaces = byPrefix("--tk-space-");
+const radii = byPrefix("--tk-radius-");
+---
+
+<h3>Typografia</h3>
+<p>
+  Roboto Slab (400 i 700), wgrany lokalnie. Rozmiary płynne: rosną z szerokością ekranu, a część w
+  rem gwarantuje działanie powiększenia przeglądarki.
+</p>
+<ul class="scale">
+  {textSizes.map(({ name, value }) => (
+    <li>
+      <span style={`font-size: var(${name})`}>Zielona Góra</span>
+      <code class="muted">
+        {name}: {value}
+      </code>
+    </li>
+  ))}
+</ul>
+
+<h3>Odstępy</h3>
+<ul class="scale">
+  {spaces.map(({ name, value }) => (
+    <li>
+      <span class="bar" style={`width: var(${name})`} />
+      <code class="muted">
+        {name}: {value}
+      </code>
+    </li>
+  ))}
+</ul>
+
+<h3>Promienie</h3>
+<ul class="radii">
+  {radii.map(({ name, value }) => (
+    <li>
+      <span class="radius" style={`border-radius: var(${name})`} />
+      <code class="muted">
+        {name}: {value}
+      </code>
+    </li>
+  ))}
+</ul>
+
+<style>
+  h3 {
+    font-size: var(--tk-text-xl);
+  }
+
+  .scale {
+    display: grid;
+    gap: var(--tk-space-3);
+    padding: 0;
+    list-style: none;
+  }
+
+  .scale li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--tk-space-2) var(--tk-space-4);
+    max-width: none;
+  }
+
+  .bar {
+    display: inline-block;
+    height: var(--tk-space-4);
+    background-color: var(--tk-accent);
+    border-radius: var(--tk-radius-sm);
+  }
+
+  .radii {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--tk-space-5);
+    padding: 0;
+    list-style: none;
+  }
+
+  .radii li {
+    display: grid;
+    gap: var(--tk-space-2);
+  }
+
+  .radius {
+    width: 4rem;
+    height: 4rem;
+    border: 2px solid var(--tk-border-strong);
+  }
+</style>

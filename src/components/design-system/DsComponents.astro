@@ -1,0 +1,78 @@
+---
+/** Komponenty bazowe we wszystkich wariantach. Podgląd to prawdziwe komponenty strony. */
+import Button from "../Button.astro";
+import Card from "../Card.astro";
+import EmailLink from "../EmailLink.astro";
+import Icon from "../Icon.astro";
+import Wordmark from "../Wordmark.astro";
+import DsExample from "./DsExample.astro";
+---
+
+<h3>Wordmark</h3>
+<p>Logo jako tekst, nie obrazek. Czytnik ekranu odczyta je jako jedną nazwę (role="img").</p>
+<DsExample title="Rozmiary: sm, md, lg" code={`<Wordmark size="lg" />`}>
+  <Wordmark size="sm" />
+  <Wordmark size="md" />
+  <Wordmark size="lg" />
+</DsExample>
+
+<h3>Button</h3>
+<p>
+  Z atrybutem <code>href</code> renderuje link (nawigacja), bez niego prawdziwy przycisk (akcja).
+  Zielony wariant główny: jeden na sekcję.
+</p>
+<DsExample
+  title="Wariant główny i drugorzędny (linki)"
+  code={`<Button href="/kalendarz">…</Button>
+<Button href="…" variant="secondary">…</Button>`}
+>
+  <Button href="#komponenty">Główny</Button>
+  <Button href="#komponenty" variant="secondary">
+    Drugorzędny
+  </Button>
+</DsExample>
+<DsExample
+  title="Z ikoną"
+  code={`<Button href={SITE.discordUrl}><Icon name="discord" />…</Button>`}
+>
+  <Button href="#komponenty">
+    <Icon name="discord" />
+    Dołącz do Discorda
+  </Button>
+</DsExample>
+
+<h3>Card</h3>
+<DsExample title="Wyróżnione pole na tle --tk-surface" code={`<Card>…</Card>`}>
+  <Card>
+    <p>Treść karty. Tekst i linki na tym tle mają sprawdzony kontrast.</p>
+    <div>
+      <Button href="#komponenty">Akcja</Button>
+    </div>
+  </Card>
+</DsExample>
+
+<h3>Icon</h3>
+<p>
+  Zawsze dekoracyjna (aria-hidden): obok musi stać tekst albo ukryta nazwa dla czytnika ekranu.
+  Kształty: Simple Icons, licencja CC0.
+</p>
+<DsExample title="discord, github" code={`<Icon name="github" />`}>
+  <Icon name="discord" />
+  <Icon name="github" />
+</DsExample>
+
+<h3>EmailLink</h3>
+<p>
+  Adres nie występuje w kodzie strony. Przeglądarka składa go z części; bez JavaScriptu widać wersję
+  tekstową.
+</p>
+<DsExample title="Adres chroniony przed botami" code={`<EmailLink />`}>
+  <EmailLink />
+</DsExample>
+
+<style>
+  h3 {
+    font-size: var(--tk-text-xl);
+    margin-top: var(--tk-space-4);
+  }
+</style>

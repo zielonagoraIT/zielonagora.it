@@ -1,0 +1,101 @@
+@import "./tokens.css";
+
+/* ---------- Minimalny reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--tk-bg);
+  color: var(--tk-text);
+  font-family: var(--tk-font-body);
+  font-size: var(--tk-text-base);
+  font-weight: var(--tk-weight-regular);
+  line-height: var(--tk-leading-normal);
+}
+
+main {
+  flex: 1;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--tk-font-heading);
+  font-weight: var(--tk-weight-bold);
+  line-height: var(--tk-leading-tight);
+  text-wrap: balance;
+}
+
+p,
+li {
+  max-width: var(--tk-measure);
+  text-wrap: pretty;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* ---------- Linki: zawsze podkreślone, nie tylko kolorem (WCAG 1.4.1) ---------- */
+a {
+  color: var(--tk-link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* ---------- Fokus: jeden, wyraźny styl dla wszystkiego, co klikalne ---------- */
+:focus-visible {
+  outline: var(--tk-focus-width) solid var(--tk-focus);
+  outline-offset: var(--tk-focus-offset);
+}
+
+/* Cel linku „Przejdź do treści” nie pokazuje ramki fokusu */
+main:focus {
+  outline: none;
+}
+
+/* ---------- Narzędzia ---------- */
+/* Tekst pomocniczy (opisy, metadane). Kontrast sprawdzany testem: --tk-text-muted */
+.muted {
+  color: var(--tk-text-muted);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

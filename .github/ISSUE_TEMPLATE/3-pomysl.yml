@@ -1,0 +1,24 @@
+name: Pomysł
+description: Propozycja zmiany albo nowej funkcji strony.
+title: "[Pomysł] "
+labels: ["pomysł"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Jaki problem to rozwiąże?
+      description: Dla kogo i dlaczego to ważne.
+    validations:
+      required: true
+  - type: textarea
+    id: propozycja
+    attributes:
+      label: Twoja propozycja
+    validations:
+      required: true
+  - type: checkboxes
+    id: pomoc
+    attributes:
+      label: Pomoc
+      options:
+        - label: Chcę pomóc to zrobić

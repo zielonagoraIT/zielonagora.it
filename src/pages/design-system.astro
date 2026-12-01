@@ -1,0 +1,58 @@
+---
+import DsColors from "../components/design-system/DsColors.astro";
+import DsComponents from "../components/design-system/DsComponents.astro";
+import DsContentComponents from "../components/design-system/DsContentComponents.astro";
+import DsScales from "../components/design-system/DsScales.astro";
+import { SITE } from "../config/site";
+import { getDictionary } from "../i18n";
+import ContentPage from "../layouts/ContentPage.astro";
+
+const t = getDictionary(Astro.currentLocale).designSystem;
+---
+
+<ContentPage title={t.title} description={t.description} lead={t.lead}>
+  <p slot="intro">
+    <a href={`${SITE.repoUrl}/tree/main/src/components`}>{t.sourceLink}</a>
+  </p>
+
+  <section aria-labelledby="zasady">
+    <h2 id="zasady">{t.principlesTitle}</h2>
+    <ul class="principles">
+      {t.principles.map((principle) => (
+        <li>{principle}</li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="kolory">
+    <h2 id="kolory">{t.colorsTitle}</h2>
+    <DsColors />
+  </section>
+
+  <section aria-labelledby="skale">
+    <h2 id="skale">{t.scalesTitle}</h2>
+    <DsScales />
+  </section>
+
+  <section id="komponenty" aria-labelledby="komponenty-tytul">
+    <h2 id="komponenty-tytul">{t.componentsTitle}</h2>
+    <DsComponents />
+  </section>
+
+  <section aria-labelledby="tresc-komponenty">
+    <h2 id="tresc-komponenty">{t.contentComponentsTitle}</h2>
+    <DsContentComponents />
+  </section>
+</ContentPage>
+
+<style>
+  .principles {
+    display: grid;
+    gap: var(--tk-space-2);
+    padding-left: var(--tk-space-5);
+  }
+
+  .principles li::marker {
+    color: var(--tk-accent);
+  }
+</style>

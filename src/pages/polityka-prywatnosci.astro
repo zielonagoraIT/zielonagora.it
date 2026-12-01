@@ -1,0 +1,27 @@
+---
+import EmailLink from "../components/EmailLink.astro";
+import { SITE } from "../config/site";
+import { getDictionary } from "../i18n";
+import ContentPage from "../layouts/ContentPage.astro";
+
+const t = getDictionary(Astro.currentLocale).privacy;
+---
+
+<ContentPage title={t.title} description={t.description}>
+  <div class="policy">
+    <p>{t.body}</p>
+    <p>
+      {t.luma} <a href={SITE.lumaPrivacyUrl}>{t.lumaPolicyLink}</a>.
+    </p>
+    <p>
+      {t.contact} <EmailLink />
+    </p>
+  </div>
+</ContentPage>
+
+<style>
+  .policy {
+    display: grid;
+    gap: var(--tk-space-4);
+  }
+</style>

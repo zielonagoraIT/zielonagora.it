@@ -1,0 +1,52 @@
+---
+import Button from "../components/Button.astro";
+import Card from "../components/Card.astro";
+import EventList from "../components/EventList.astro";
+import LumaEmbed from "../components/LumaEmbed.astro";
+import { SITE } from "../config/site";
+import { getDictionary } from "../i18n";
+import ContentPage from "../layouts/ContentPage.astro";
+import { fetchLumaEvents, pastEvents, upcomingEvents } from "../lib/luma";
+
+const t = getDictionary(Astro.currentLocale).calendar;
+// Pobierane przy buildzie. null = Luma nie odpowiedziała.
+const events = await fetchLumaEvents(SITE.lumaCalendarId);
+const now = new Date();
+const upcoming = events ? upcomingEvents(events, now) : [];
+const past = events ? pastEvents(events, now) : [];
+// Wiemy na pewno, że nic nie jest zaplanowane (a nie: Luma nie odpowiedziała)
+const nothingPlanned = events !== null && upcoming.length === 0;
+const nextTitle = upcoming.length > 1 ? t.nextTitlePlural : t.nextTitle;
+---
+
+<ContentPage title={t.title} description={t.description} lead={t.lead}>
+  <p slot="intro">{t.body}</p>
+
+  <section aria-labelledby="najblizsze-tytul">
+    <h2 id="najblizsze-tytul">{nextTitle}</h2>
+    {nothingPlanned ? (
+      <Card>
+        <p>{t.noUpcoming}</p>
+        <div>
+          <Button href={SITE.lumaUrl}>{t.subscribeCta}</Button>
+        </div>
+      </Card>
+    ) : (
+      <>
+        <EventList events={upcoming} label={nextTitle} />
+        <p>
+          <a href={SITE.lumaUrl}>{t.lumaLink}</a>
+        </p>
+        <p class="muted">{t.subscribe}</p>
+        <LumaEmbed />
+      </>
+    )}
+  </section>
+
+  {past.length > 0 && (
+    <section id="poprzednie" aria-labelledby="poprzednie-tytul">
+      <h2 id="poprzednie-tytul">{t.pastTitle}</h2>
+      <EventList events={past} variant="past" label={t.pastTitle} />
+    </section>
+  )}
+</ContentPage>

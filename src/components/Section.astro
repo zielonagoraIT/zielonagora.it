@@ -1,0 +1,57 @@
+---
+/**
+ * Sekcja strony z nagłówkiem h2.
+ * aria-labelledby nadaje sekcji nazwę, więc czytnik ekranu widzi ją jako landmark „region”.
+ */
+import type { HTMLAttributes } from "astro/types";
+import Container from "./Container.astro";
+
+interface Props extends HTMLAttributes<"section"> {
+  id: string;
+  title: string;
+  /** Mały napis nad nagłówkiem, np. „Hackathon”. */
+  eyebrow?: string;
+}
+
+const { id, title, eyebrow, class: className, ...rest } = Astro.props;
+const titleId = `${id}-tytul`;
+---
+
+<section id={id} aria-labelledby={titleId} class:list={["section", className]} {...rest}>
+  <Container class="section__inner">
+    {eyebrow && <p class="section__eyebrow">{eyebrow}</p>}
+    <h2 id={titleId} class="section__title">
+      {title}
+    </h2>
+    <slot />
+  </Container>
+</section>
+
+<style>
+  .section {
+    padding-block: var(--tk-space-7);
+    scroll-margin-top: var(--tk-space-4);
+  }
+
+  .section :global(.section__inner) {
+    display: grid;
+    gap: var(--tk-space-4);
+  }
+
+  .section__eyebrow {
+    color: var(--tk-accent);
+    font-size: var(--tk-text-sm);
+    font-weight: var(--tk-weight-bold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* Eyebrow stoi przed h2 w kodzie, ale wizualnie łączy się z nim */
+  .section__eyebrow + .section__title {
+    margin-top: calc(-1 * var(--tk-space-3));
+  }
+
+  .section__title {
+    font-size: var(--tk-text-2xl);
+  }
+</style>

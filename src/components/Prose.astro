@@ -1,0 +1,98 @@
+---
+/**
+ * Style dla treści, której HTML nie piszemy sami (np. README hackathonu z GitHuba).
+ * Wszystkie wartości z tokenów, tak jak reszta strony.
+ */
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"div">;
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<div class:list={["prose", className]} {...rest}>
+  <slot />
+</div>
+
+<style>
+  .prose {
+    display: grid;
+    gap: var(--tk-space-4);
+  }
+
+  .prose :global(h2) {
+    font-size: var(--tk-text-2xl);
+    margin-top: var(--tk-space-5);
+  }
+
+  .prose :global(h3) {
+    font-size: var(--tk-text-xl);
+    margin-top: var(--tk-space-4);
+  }
+
+  .prose :global(:is(h4, h5, h6)) {
+    font-size: var(--tk-text-lg);
+  }
+
+  .prose :global(:is(ul, ol)) {
+    display: grid;
+    gap: var(--tk-space-2);
+    padding-left: var(--tk-space-5);
+  }
+
+  .prose :global(li::marker) {
+    color: var(--tk-accent);
+  }
+
+  .prose :global(blockquote) {
+    padding-left: var(--tk-space-4);
+    border-left: 4px solid var(--tk-border-strong);
+    color: var(--tk-text-muted);
+  }
+
+  .prose :global(code) {
+    font-family: ui-monospace, monospace;
+    font-size: 0.9em;
+    padding: 0.1em 0.3em;
+    background-color: var(--tk-surface);
+    border-radius: var(--tk-radius-sm);
+  }
+
+  /* Kod się zawija zamiast przewijać (czytelny przy 320 px, bez pułapek dla klawiatury) */
+  .prose :global(pre) {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    padding: var(--tk-space-4);
+    background-color: var(--tk-surface);
+    border: 1px solid var(--tk-border);
+    border-radius: var(--tk-radius-md);
+  }
+
+  .prose :global(pre code) {
+    padding: 0;
+    background: none;
+  }
+
+  /* Szeroka tabela przewija się w swoim pudełku, nie rozpycha strony przy 320 px */
+  .prose :global(table) {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+  }
+
+  .prose :global(:is(th, td)) {
+    padding: var(--tk-space-2) var(--tk-space-3);
+    border: 1px solid var(--tk-border-strong);
+    text-align: left;
+  }
+
+  .prose :global(hr) {
+    border: 0;
+    border-top: 1px solid var(--tk-border);
+  }
+
+  .prose :global(img) {
+    height: auto;
+    border-radius: var(--tk-radius-md);
+  }
+</style>

@@ -1,0 +1,50 @@
+---
+/**
+ * Logo zielonagora.it odtworzone jako tekst (nie obrazek).
+ * role="img" + aria-label: czytnik ekranu odczyta całość jako jedną nazwę.
+ */
+import type { HTMLAttributes } from "astro/types";
+
+type Size = "sm" | "md" | "lg";
+
+interface Props extends HTMLAttributes<"span"> {
+  size?: Size;
+  /** Nazwa dla czytników ekranu, np. „zielonagora.it, strona główna” w linku. */
+  label?: string;
+}
+
+const { size = "md", label = "zielonagora.it", class: className, ...rest } = Astro.props;
+---
+
+<span
+  class:list={["wordmark", `wordmark--${size}`, className]}
+  role="img"
+  aria-label={label}
+  {...rest}
+>
+  zielonagora.it
+</span>
+
+<style>
+  .wordmark {
+    display: inline-block;
+    font-family: var(--tk-font-heading);
+    font-weight: var(--tk-weight-regular);
+    line-height: 1;
+    color: var(--tk-accent);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  .wordmark--sm {
+    font-size: var(--tk-text-lg);
+  }
+
+  .wordmark--md {
+    font-size: var(--tk-text-xl);
+  }
+
+  .wordmark--lg {
+    font-size: var(--tk-text-display);
+  }
+</style>

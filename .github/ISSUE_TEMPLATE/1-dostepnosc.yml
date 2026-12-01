@@ -1,0 +1,41 @@
+name: Problem z dostępnością
+description: Coś nie działa z czytnikiem ekranu, klawiaturą, przy powiększeniu albo jest nieczytelne. Najwyższy priorytet.
+title: "[Dostępność] "
+labels: ["a11y", "bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Dziękujemy! Problemy z dostępnością traktujemy jako błędy krytyczne. Nie musisz znać technicznych nazw: opisz po prostu, co się stało.
+  - type: input
+    id: strona
+    attributes:
+      label: Na której stronie?
+      placeholder: np. https://zielonagora.it/kalendarz
+    validations:
+      required: true
+  - type: textarea
+    id: opis
+    attributes:
+      label: Co się stało?
+      description: Co próbowałeś zrobić i co poszło nie tak.
+    validations:
+      required: true
+  - type: dropdown
+    id: sposob
+    attributes:
+      label: Jak korzystasz ze strony?
+      multiple: true
+      options:
+        - Czytnik ekranu (NVDA, JAWS, VoiceOver, TalkBack)
+        - Tylko klawiatura
+        - Powiększenie ekranu lub tekstu
+        - Sterowanie głosem
+        - Tryb wysokiego kontrastu
+        - Telefon / tablet
+        - Inaczej (opisz wyżej)
+  - type: input
+    id: srodowisko
+    attributes:
+      label: Przeglądarka i system (jeśli wiesz)
+      placeholder: np. Firefox 140, Windows 11, NVDA 2026.1

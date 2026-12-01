@@ -1,0 +1,28 @@
+name: Codzienna przebudowa
+
+# Lista spotkań (Luma) i treść hackathonu są pobierane przy buildzie.
+# Codzienna przebudowa dodaje nowe spotkania i przenosi zakończone do „Poprzednich”.
+# Wymaga sekretu VERCEL_DEPLOY_HOOK (Vercel → Settings → Git → Deploy Hooks).
+
+on:
+  schedule:
+    - cron: "0 4 * * *" # 5:00 / 6:00 czasu polskiego
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  rebuild:
+    name: Wywołaj Deploy Hook Vercela
+    runs-on: ubuntu-latest
+    steps:
+      - name: Przebuduj stronę
+        env:
+          DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$DEPLOY_HOOK" ]; then
+            echo "::notice::Brak sekretu VERCEL_DEPLOY_HOOK, pomijam (instrukcja: docs/wdrozenie.md)."
+            exit 0
+          fi
+          curl --fail --silent --show-error --request POST "$DEPLOY_HOOK" > /dev/null
+          echo "Przebudowa zlecona."

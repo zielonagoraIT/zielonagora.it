@@ -1,0 +1,24 @@
+name: Błąd
+description: Coś na stronie działa nie tak, jak powinno (literówka, zły link, błąd wyświetlania).
+title: "[Błąd] "
+labels: ["bug"]
+body:
+  - type: input
+    id: strona
+    attributes:
+      label: Na której stronie?
+      placeholder: np. https://zielonagora.it/hackathon
+    validations:
+      required: true
+  - type: textarea
+    id: opis
+    attributes:
+      label: Co jest nie tak?
+      description: Co widzisz i czego się spodziewałeś. Zrzut ekranu bardzo pomaga.
+    validations:
+      required: true
+  - type: input
+    id: srodowisko
+    attributes:
+      label: Przeglądarka i urządzenie (jeśli wiesz)
+      placeholder: np. Chrome na Androidzie

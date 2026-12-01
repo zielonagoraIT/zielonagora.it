@@ -1,0 +1,64 @@
+---
+import "@fontsource/roboto-slab/latin-400.css";
+import "@fontsource/roboto-slab/latin-ext-400.css";
+import "@fontsource/roboto-slab/latin-700.css";
+import "@fontsource/roboto-slab/latin-ext-700.css";
+import "../styles/global.css";
+
+import Analytics from "../components/Analytics.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SkipLink from "../components/SkipLink.astro";
+import { SITE } from "../config/site";
+import { getDictionary } from "../i18n";
+import { pagePath } from "../lib/paths";
+
+interface Props {
+  /** Tytuł podstrony; na stronie głównej pomiń, zostanie sama nazwa. */
+  title?: string;
+  description?: string;
+}
+
+const t = getDictionary(Astro.currentLocale);
+const { title, description = t.meta.defaultDescription } = Astro.props;
+const fullTitle = title ? `${title} | ${t.meta.siteName}` : t.meta.siteName;
+const canonical = new URL(pagePath(Astro.url.pathname), SITE.url);
+const MAIN_ID = "tresc";
+// Analityka tylko w buildzie na Vercelu (szczegóły w components/Analytics.astro)
+const isVercelBuild = process.env["VERCEL"] === "1";
+---
+
+<!doctype html>
+<html lang={Astro.currentLocale ?? "pl"}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content={SITE.themeColor} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:site_name" content={t.meta.siteName} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL("/og.png", SITE.url)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.meta.ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  </head>
+  <body>
+    <SkipLink target={MAIN_ID} label={t.skipLink} />
+    <SiteHeader />
+    <main id={MAIN_ID} tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter />
+    {isVercelBuild && <Analytics />}
+  </body>
+</html>

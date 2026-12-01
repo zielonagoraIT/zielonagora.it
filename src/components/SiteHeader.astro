@@ -1,0 +1,109 @@
+---
+import { SITE } from "../config/site";
+import { getDictionary } from "../i18n";
+import { pagePath } from "../lib/paths";
+import Icon from "./Icon.astro";
+import Wordmark from "./Wordmark.astro";
+
+const t = getDictionary(Astro.currentLocale);
+const path = pagePath(Astro.url.pathname);
+const current = (href: string) => (path === href ? "page" : undefined);
+---
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-header__home" href="/" aria-current={current("/")}>
+      <Wordmark size="sm" label={t.header.homeLabel} />
+    </a>
+
+    <nav class="site-nav" aria-label={t.header.navLabel}>
+      <ul class="site-nav__list">
+        <li>
+          <a class="site-nav__link" href="/hackathon" aria-current={current("/hackathon")}>
+            {t.header.hackathon}
+          </a>
+        </li>
+        <li>
+          <a class="site-nav__link" href="/kalendarz" aria-current={current("/kalendarz")}>
+            {t.header.calendar}
+          </a>
+        </li>
+        {SITE.discordUrl && (
+          <li>
+            <a class="site-nav__link site-nav__icon" href={SITE.discordUrl}>
+              <Icon name="discord" />
+              <span class="visually-hidden">{t.header.discord}</span>
+            </a>
+          </li>
+        )}
+        <li>
+          <a class="site-nav__link site-nav__icon" href={SITE.repoUrl}>
+            <Icon name="github" />
+            <span class="visually-hidden">{t.header.github}</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--tk-border);
+  }
+
+  .site-header__inner {
+    max-width: var(--tk-container-max);
+    margin-inline: auto;
+    padding: var(--tk-space-3) var(--tk-container-padding);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--tk-space-2) var(--tk-space-4);
+  }
+
+  .site-header__home {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tk-target-min);
+    text-decoration: none;
+  }
+
+  .site-nav__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--tk-space-1);
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-nav__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--tk-target-min);
+    min-height: var(--tk-target-min);
+    padding-inline: var(--tk-space-2);
+    color: var(--tk-text);
+    text-decoration: none;
+    border-radius: var(--tk-radius-sm);
+  }
+
+  .site-nav__link:hover {
+    color: var(--tk-accent);
+  }
+
+  /* Bieżąca strona: zaznaczona nie tylko kolorem, ale i podkreśleniem (WCAG 1.4.1) */
+  .site-nav__link[aria-current="page"] {
+    color: var(--tk-accent);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
+  }
+
+  .site-nav__icon {
+    font-size: var(--tk-text-lg);
+  }
+</style>

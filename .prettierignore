@@ -1,0 +1,8 @@
+dist/
+.astro/
+pnpm-lock.yaml
+playwright-report/
+test-results/
+.lighthouseci/
+CODE_OF_CONDUCT.md
+LICENSE

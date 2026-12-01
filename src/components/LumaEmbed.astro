@@ -1,0 +1,78 @@
+---
+/**
+ * Kalendarz Luma (iframe) ładowany dopiero po kliknięciu.
+ * Do kliknięcia przeglądarka nie łączy się z luma.com (prywatność, wydajność).
+ * Bez JavaScriptu przycisk jest ukryty: zostaje lista wydarzeń i zwykły link do Luma.
+ */
+import { SITE } from "../config/site";
+import { getDictionary } from "../i18n";
+import { lumaEmbedUrl } from "../lib/luma";
+import Button from "./Button.astro";
+
+const t = getDictionary(Astro.currentLocale).calendar;
+---
+
+<div
+  class="luma-embed"
+  data-luma-embed
+  data-src={lumaEmbedUrl(SITE.lumaCalendarId)}
+  data-title={t.embedTitle}
+  hidden
+>
+  <div>
+    <Button variant="secondary" data-luma-load>
+      {t.showCalendar}
+    </Button>
+  </div>
+  <p class="luma-embed__note">{t.embedNote}</p>
+</div>
+
+<script>
+  for (const container of document.querySelectorAll<HTMLElement>("[data-luma-embed]")) {
+    const button = container.querySelector<HTMLButtonElement>("[data-luma-load]");
+    const { src, title } = container.dataset;
+    if (!button || !src || !title) continue;
+
+    container.hidden = false;
+    button.addEventListener(
+      "click",
+      () => {
+        const iframe = document.createElement("iframe");
+        iframe.src = src;
+        iframe.title = title;
+        iframe.className = "luma-embed__frame";
+        iframe.loading = "lazy";
+        iframe.referrerPolicy = "strict-origin-when-cross-origin";
+        // Przycisk znika, więc fokus przechodzi do kalendarza, żeby nie „zgubić się” na stronie
+        button.parentElement?.replaceWith(iframe);
+        iframe.focus();
+      },
+      { once: true },
+    );
+  }
+</script>
+
+<style>
+  .luma-embed {
+    display: grid;
+    gap: var(--tk-space-3);
+  }
+
+  .luma-embed[hidden] {
+    display: none;
+  }
+
+  .luma-embed__note {
+    color: var(--tk-text-muted);
+    font-size: var(--tk-text-sm);
+  }
+
+  /* iframe tworzony skryptem: styl globalny w obrębie komponentu */
+  .luma-embed :global(.luma-embed__frame) {
+    width: 100%;
+    height: 32rem;
+    border: 1px solid var(--tk-border);
+    border-radius: var(--tk-radius-md);
+    background-color: var(--tk-surface);
+  }
+</style>

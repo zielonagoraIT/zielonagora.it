@@ -1,0 +1,28 @@
+# Szablon dla repo zielonagoraIT/ai-dla-zielonejgory (NIE dla tego repo).
+# Skopiuj do .github/workflows/przebuduj-strone.yml w repo hackathonu.
+# Po każdej zmianie README na main przebudowuje zielonagora.it, żeby /hackathon pokazał nową treść.
+# Wymaga sekretu VERCEL_DEPLOY_HOOK w repo hackathonu (ten sam adres co w repo strony).
+
+name: Przebuduj zielonagora.it
+
+on:
+  push:
+    branches: [main]
+    paths: [README.md]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wywołaj Deploy Hook Vercela
+        env:
+          DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$DEPLOY_HOOK" ]; then
+            echo "::error::Brak sekretu VERCEL_DEPLOY_HOOK"
+            exit 1
+          fi
+          curl --fail --silent --show-error --request POST "$DEPLOY_HOOK" > /dev/null

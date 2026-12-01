@@ -1,0 +1,36 @@
+---
+import Card from "../components/Card.astro";
+import Prose from "../components/Prose.astro";
+import { SITE } from "../config/site";
+import { getDictionary } from "../i18n";
+import ContentPage from "../layouts/ContentPage.astro";
+import { getHackathonContent } from "../lib/hackathon";
+
+const t = getDictionary(Astro.currentLocale).hackathon;
+// README z repo hackathonu (przy buildzie). null = repo prywatne/niedostępne: wersja „wkrótce”.
+const readmeHtml = await getHackathonContent(SITE.hackathonRepo);
+---
+
+<ContentPage title={t.title} description={t.lead} lead={t.lead}>
+  {readmeHtml ? (
+    <Prose data-source="github">
+      {/* HTML oczyszczony w src/lib/hackathon.ts (rehype-sanitize, bez surowego HTML) */}
+      <Fragment set:html={readmeHtml} />
+    </Prose>
+  ) : (
+    <p data-source="fallback">{t.soon}</p>
+  )}
+  <Card>
+    <h2>{t.notifyTitle}</h2>
+    <p>
+      <a href={SITE.lumaUrl}>{t.notifyBody}</a>
+    </p>
+  </Card>
+  <p class="muted">{t.organizers}</p>
+</ContentPage>
+
+<style>
+  h2 {
+    font-size: var(--tk-text-xl);
+  }
+</style>

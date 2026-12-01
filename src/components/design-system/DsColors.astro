@@ -1,0 +1,127 @@
+---
+/**
+ * Kolory i kontrast: odczytane z tokens.css przy buildzie,
+ * czyli z tego samego pliku, którego używają style i test kontrastu.
+ */
+import { contrastRatio } from "../../lib/contrast";
+import { parseRootTokens, resolveToken } from "../../lib/css-tokens";
+import { CONTRAST_PAIRS } from "../../styles/contrast-pairs";
+import tokensCss from "../../styles/tokens.css?raw";
+
+const tokens = parseRootTokens(tokensCss);
+const colors = [...tokens.keys()]
+  .filter((name) => name.startsWith("--tk-"))
+  .map((name) => ({ name, value: resolveToken(tokens, name) }))
+  .filter(({ value }) => /^#[0-9a-f]{3,6}$/i.test(value));
+
+const pairs = CONTRAST_PAIRS.map((pair) => {
+  const ratio = contrastRatio(
+    resolveToken(tokens, pair.foreground),
+    resolveToken(tokens, pair.background),
+  );
+  return { ...pair, ratio, passes: ratio >= pair.min };
+});
+---
+
+<ul class="swatches">
+  {colors.map(({ name, value }) => (
+    <li class="swatch">
+      <span class="swatch__color" style={`background-color: var(${name})`} />
+      <code>{name}</code>
+      <span class="muted">{value}</span>
+    </li>
+  ))}
+</ul>
+
+<!-- Przewijane pudełko musi być osiągalne z klawiatury (WCAG 2.1.1) i mieć nazwę -->
+<div class="table-wrap" tabindex="0" role="region" aria-label="Tabela kontrastu, przewijana">
+  <table>
+    <caption class="muted">
+      Każda para jest sprawdzana testem przy każdej zmianie (tests/unit/tokens-contrast.test.ts).
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">Przykład</th>
+        <th scope="col">Zastosowanie</th>
+        <th scope="col">Kontrast</th>
+        <th scope="col">Wymóg WCAG</th>
+      </tr>
+    </thead>
+    <tbody>
+      {pairs.map((pair) => (
+        <tr>
+          <td>
+            <span
+              class="sample"
+              style={`color: var(${pair.foreground}); background-color: var(${pair.background}); border-color: var(${pair.foreground})`}
+            >
+              Aa
+            </span>
+          </td>
+          <td>
+            {pair.usage}
+            <br />
+            <code class="muted">
+              {pair.foreground} / {pair.background}
+            </code>
+          </td>
+          <td>{pair.ratio.toFixed(2)}:1</td>
+          <td>
+            {pair.passes ? "spełnia" : "NIE SPEŁNIA"} (min. {pair.min}:1)
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+    gap: var(--tk-space-4);
+    padding: 0;
+    list-style: none;
+  }
+
+  .swatch {
+    display: grid;
+    gap: var(--tk-space-1);
+  }
+
+  .swatch__color {
+    height: 3.5rem;
+    border: 1px solid var(--tk-border-strong);
+    border-radius: var(--tk-radius-md);
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  caption {
+    text-align: left;
+    padding-bottom: var(--tk-space-3);
+  }
+
+  th,
+  td {
+    padding: var(--tk-space-2) var(--tk-space-3);
+    border-bottom: 1px solid var(--tk-border);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .sample {
+    display: inline-block;
+    padding: var(--tk-space-1) var(--tk-space-3);
+    border: 2px solid;
+    border-radius: var(--tk-radius-sm);
+    font-weight: var(--tk-weight-bold);
+  }
+</style>

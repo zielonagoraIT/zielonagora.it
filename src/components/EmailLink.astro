@@ -1,0 +1,30 @@
+---
+/**
+ * Adres e-mail chroniony przed botami.
+ * HTML zawiera tylko części adresu i wersję tekstową („marcin (małpa) …”).
+ * Skrypt w przeglądarce zamienia ją na zwykły, klikalny link mailto.
+ */
+import { SITE } from "../config/site";
+import { getDictionary } from "../i18n";
+
+const t = getDictionary(Astro.currentLocale);
+const { user, domain, tld } = SITE.contactEmail;
+---
+
+<span class="email-link" data-email-user={user} data-email-domain={domain} data-email-tld={tld}>
+  {t.email.fallback}
+</span>
+
+<script>
+  import { buildEmail } from "../lib/email";
+
+  for (const el of document.querySelectorAll<HTMLElement>("[data-email-user]")) {
+    const { emailUser, emailDomain, emailTld } = el.dataset;
+    if (!emailUser || !emailDomain || !emailTld) continue;
+    const address = buildEmail({ user: emailUser, domain: emailDomain, tld: emailTld });
+    const link = document.createElement("a");
+    link.href = `mailto:${address}`;
+    link.textContent = address;
+    el.replaceChildren(link);
+  }
+</script>

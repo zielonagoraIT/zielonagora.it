@@ -1,0 +1,62 @@
+---
+import { SITE } from "../config/site";
+import { getDictionary } from "../i18n";
+import ContentPage from "../layouts/ContentPage.astro";
+
+const t = getDictionary(Astro.currentLocale).about;
+
+const LINKS = [
+  { href: SITE.repoUrl, label: t.repoLink },
+  { href: `${SITE.repoUrl}/blob/main/CLAUDE.md`, label: t.claudeMdLink },
+  { href: `${SITE.repoUrl}/tree/main/docs/adr`, label: t.adrLink },
+  { href: `${SITE.repoUrl}/issues`, label: t.issuesLink },
+  { href: "/design-system", label: t.designSystemLink },
+];
+---
+
+<ContentPage title={t.title} description={t.description}>
+  <Fragment slot="intro">
+    <p class="lead">{t.lead}</p>
+    <ul class="facts">
+      {t.facts.map((fact) => (
+        <li>
+          <strong>{fact.title}</strong> {fact.body}
+        </li>
+      ))}
+    </ul>
+  </Fragment>
+
+  <section aria-labelledby="zglos-tytul">
+    <h2 id="zglos-tytul">{t.reportTitle}</h2>
+    <p>{t.report}</p>
+  </section>
+
+  <section aria-labelledby="linki-tytul">
+    <h2 id="linki-tytul">{t.linksTitle}</h2>
+    <ul class="links">
+      {LINKS.map((link) => (
+        <li>
+          <a href={link.href}>{link.label}</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</ContentPage>
+
+<style>
+  .lead {
+    font-size: var(--tk-text-lg);
+  }
+
+  .facts,
+  .links {
+    display: grid;
+    gap: var(--tk-space-3);
+    padding-left: var(--tk-space-5);
+  }
+
+  .facts li::marker,
+  .links li::marker {
+    color: var(--tk-accent);
+  }
+</style>

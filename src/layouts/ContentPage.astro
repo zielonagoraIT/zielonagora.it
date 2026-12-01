@@ -1,0 +1,63 @@
+---
+/**
+ * Układ podstrony z treścią: h1, opcjonalny wstęp, potem sekcje.
+ * Wspólny dla /kalendarz, /hackathon, /o-stronie, /polityka-prywatnosci, /design-system.
+ */
+import Container from "../components/Container.astro";
+import BaseLayout from "./BaseLayout.astro";
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Większy tekst pod h1. */
+  lead?: string;
+}
+
+const { title, description, lead } = Astro.props;
+---
+
+<BaseLayout title={title} {...(description ? { description } : {})}>
+  <Container>
+    <div class="content-page">
+      <header class="content-page__intro">
+        <h1>{title}</h1>
+        {lead && <p class="content-page__lead">{lead}</p>}
+        <slot name="intro" />
+      </header>
+      <slot />
+    </div>
+  </Container>
+</BaseLayout>
+
+<style>
+  .content-page {
+    display: grid;
+    gap: var(--tk-space-7);
+    padding-block: var(--tk-space-8);
+  }
+
+  .content-page__intro {
+    display: grid;
+    gap: var(--tk-space-3);
+  }
+
+  h1 {
+    font-size: var(--tk-text-display);
+  }
+
+  .content-page__lead {
+    font-size: var(--tk-text-xl);
+    line-height: var(--tk-leading-tight);
+  }
+
+  /* Sekcje strony: h2 + treść */
+  .content-page > :global(section) {
+    display: grid;
+    gap: var(--tk-space-4);
+    scroll-margin-top: var(--tk-space-4);
+  }
+
+  .content-page > :global(section) > :global(h2) {
+    font-size: var(--tk-text-2xl);
+  }
+</style>

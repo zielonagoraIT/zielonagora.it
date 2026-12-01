@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.astro/
+.vercel/
+.env
+.env.*
+!.env.example
+
+# Testy
+test-results/
+playwright-report/
+.lighthouseci/
+
+# System / edytory
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.claude/settings.local.json

@@ -1,0 +1,95 @@
+/*
+ * Tokeny Design Systemu zielonagora.it
+ *
+ * Dwie warstwy:
+ * 1. Prymitywy (--p-*): surowe wartości. Używane TYLKO w tym pliku.
+ * 2. Semantyczne (--tk-*): role („tekst”, „tło”, „akcent”). Używane w komponentach.
+ *
+ * Każda para kolorów tekst/tło jest sprawdzana testem kontrastu WCAG
+ * (tests/unit/tokens-contrast.test.ts). Zmiana koloru bez zielonego testu = błąd.
+ */
+
+:root {
+  /* ---------- Prymitywy: kolory ---------- */
+  --p-green-400: #35ff65; /* zieleń z logo */
+  --p-black: #010201; /* tło z logo */
+  --p-gray-950: #0d130f;
+  --p-gray-800: #27302a;
+  --p-gray-500: #76847a;
+  --p-gray-300: #b7c2ba;
+  --p-gray-50: #f1f5f2;
+
+  /* ---------- Semantyczne: kolory ---------- */
+  --tk-bg: var(--p-black);
+  --tk-surface: var(--p-gray-950); /* karty, wyróżnione sekcje */
+  --tk-text: var(--p-gray-50);
+  --tk-text-muted: var(--p-gray-300); /* opisy, metadane */
+  --tk-accent: var(--p-green-400); /* tylko na ciemnym tle! */
+  --tk-on-accent: var(--p-black); /* tekst na zielonym przycisku */
+  --tk-link: var(--p-green-400);
+  --tk-border: var(--p-gray-800); /* linie dekoracyjne */
+  --tk-border-strong: var(--p-gray-500); /* obrys elementów sterujących, min. 3:1 */
+  --tk-focus: var(--p-green-400);
+
+  /* ---------- Typografia ---------- */
+  --tk-font-heading: "Roboto Slab", ui-serif, Georgia, serif;
+  --tk-font-body: "Roboto Slab", ui-serif, Georgia, serif;
+  --tk-weight-regular: 400;
+  --tk-weight-bold: 700;
+
+  /*
+   * Skala płynna: rośnie z szerokością ekranu między 320 px a 1280 px.
+   * Część w rem gwarantuje, że powiększenie przeglądarki (200%) zawsze działa.
+   */
+  --tk-text-sm: clamp(0.875rem, 0.85rem + 0.125vw, 0.9375rem);
+  --tk-text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --tk-text-lg: clamp(1.125rem, 1.05rem + 0.375vw, 1.375rem);
+  --tk-text-xl: clamp(1.375rem, 1.25rem + 0.625vw, 1.75rem);
+  --tk-text-2xl: clamp(1.75rem, 1.5rem + 1.25vw, 2.5rem);
+  --tk-text-display: clamp(2.25rem, 1.75rem + 2.5vw, 4rem);
+
+  --tk-leading-tight: 1.15;
+  --tk-leading-normal: 1.6;
+  --tk-measure: 65ch; /* wygodna długość linii tekstu */
+
+  /* ---------- Odstępy (skala 4 px) ---------- */
+  --tk-space-1: 0.25rem;
+  --tk-space-2: 0.5rem;
+  --tk-space-3: 0.75rem;
+  --tk-space-4: 1rem;
+  --tk-space-5: 1.5rem;
+  --tk-space-6: 2rem;
+  --tk-space-7: 3rem;
+  --tk-space-8: 4rem;
+  --tk-space-9: 6rem;
+
+  /* ---------- Układ ---------- */
+  --tk-container-max: 72rem;
+  --tk-container-padding: clamp(1rem, 0.5rem + 2.5vw, 2rem);
+  --tk-target-min: 2.75rem; /* 44 px: więcej niż minimum WCAG 2.5.8 (24 px) */
+
+  /* ---------- Promienie ---------- */
+  --tk-radius-sm: 0.25rem;
+  --tk-radius-md: 0.5rem;
+  --tk-radius-lg: 1rem;
+
+  /* ---------- Cienie ---------- */
+  --tk-shadow-md: 0 0.5rem 1.5rem rgb(0 0 0 / 0.5);
+
+  /* ---------- Ruch ---------- */
+  --tk-duration-fast: 120ms;
+  --tk-duration-base: 200ms;
+  --tk-ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* ---------- Fokus ---------- */
+  --tk-focus-width: 3px;
+  --tk-focus-offset: 3px;
+}
+
+/* Ograniczony ruch: wszystkie animacje oparte na tokenach stają się natychmiastowe */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --tk-duration-fast: 0ms;
+    --tk-duration-base: 0ms;
+  }
+}

@@ -1,0 +1,64 @@
+---
+/** Komponenty treści: lista spotkań, kalendarz Luma, Prose. Dane przykładowe, nie z Luma. */
+import { renderReadme } from "../../lib/hackathon";
+import type { LumaEvent } from "../../lib/luma";
+import EventList from "../EventList.astro";
+import LumaEmbed from "../LumaEmbed.astro";
+import Prose from "../Prose.astro";
+import DsExample from "./DsExample.astro";
+import { SITE } from "../../config/site";
+
+const SAMPLE_EVENT: LumaEvent = {
+  uid: "przyklad",
+  title: "zielonagora.IT #2: Przykładowe spotkanie",
+  start: new Date("2027-01-13T17:00:00Z"),
+  end: new Date("2027-01-13T19:00:00Z"),
+  location: "Zielona Góra",
+  url: SITE.lumaUrl,
+};
+
+// Ten sam proces co README hackathonu: Markdown → oczyszczony HTML
+const sampleProse = await renderReadme(
+  "## Nagłówek z README\n\nAkapit z **pogrubieniem** i [linkiem](https://zielonagora.it).\n\n- punkt listy\n- drugi punkt\n\n> Cytat\n\n`kod`",
+  SITE.hackathonRepo,
+);
+---
+
+<h3>EventList</h3>
+<p>Lista spotkań z kanału iCal Luma. Pusta lista nic nie renderuje.</p>
+<DsExample
+  title="Wariant upcoming (zielony pasek, „Zapisz się”)"
+  code={`<EventList events={upcoming} label="Najbliższe spotkanie" />`}
+>
+  <EventList events={[SAMPLE_EVENT]} label="Przykład: nadchodzące" />
+</DsExample>
+<DsExample
+  title="Wariant past (szary pasek, „Szczegóły na Luma”)"
+  code={`<EventList events={past} variant="past" label="Poprzednie spotkania" />`}
+>
+  <EventList events={[SAMPLE_EVENT]} variant="past" label="Przykład: poprzednie" />
+</DsExample>
+
+<h3>LumaEmbed</h3>
+<p>
+  Kalendarz Luma ładowany dopiero po kliknięciu. Do tego momentu przeglądarka nie łączy się z
+  luma.com. Bez JavaScriptu przycisk jest ukryty.
+</p>
+<DsExample title="Przycisk ładujący kalendarz" code={`<LumaEmbed />`}>
+  <LumaEmbed />
+</DsExample>
+
+<h3>Prose</h3>
+<p>Style dla treści z Markdownu (README hackathonu z GitHuba).</p>
+<DsExample title="Treść z Markdownu" code={`<Prose><Fragment set:html={html} /></Prose>`}>
+  <Prose>
+    <Fragment set:html={sampleProse} />
+  </Prose>
+</DsExample>
+
+<style>
+  h3 {
+    font-size: var(--tk-text-xl);
+    margin-top: var(--tk-space-4);
+  }
+</style>

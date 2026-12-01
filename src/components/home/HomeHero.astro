@@ -1,0 +1,55 @@
+---
+import { SITE } from "../../config/site";
+import { getDictionary } from "../../i18n";
+import Button from "../Button.astro";
+import Container from "../Container.astro";
+import Icon from "../Icon.astro";
+import Wordmark from "../Wordmark.astro";
+
+const t = getDictionary(Astro.currentLocale).home.hero;
+// Discord to główne wezwanie do działania. Dopóki nie ma linku, główny jest przycisk spotkań.
+const hasDiscord = SITE.discordUrl !== "";
+---
+
+<div class="hero">
+  <Container class="hero__inner">
+    <h1>
+      <Wordmark size="lg" />
+    </h1>
+    <p class="hero__lead">{t.lead}</p>
+    <p>{t.body}</p>
+    <div class="hero__actions">
+      {hasDiscord && (
+        <Button href={SITE.discordUrl}>
+          <Icon name="discord" />
+          {t.ctaDiscord}
+        </Button>
+      )}
+      <Button href="/kalendarz" variant={hasDiscord ? "secondary" : "primary"}>
+        {t.ctaEvents}
+      </Button>
+    </div>
+  </Container>
+</div>
+
+<style>
+  .hero {
+    padding-block: var(--tk-space-8) var(--tk-space-7);
+  }
+
+  .hero :global(.hero__inner) {
+    display: grid;
+    gap: var(--tk-space-5);
+  }
+
+  .hero__lead {
+    font-size: var(--tk-text-xl);
+    line-height: var(--tk-leading-tight);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--tk-space-3);
+  }
+</style>

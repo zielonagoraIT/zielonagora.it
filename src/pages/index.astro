@@ -1,0 +1,57 @@
+---
+import Button from "../components/Button.astro";
+import Card from "../components/Card.astro";
+import EmailLink from "../components/EmailLink.astro";
+import HomeHero from "../components/home/HomeHero.astro";
+import Section from "../components/Section.astro";
+import { getDictionary } from "../i18n";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const t = getDictionary(Astro.currentLocale).home;
+---
+
+<BaseLayout>
+  <HomeHero />
+
+  <Section id="dla-kogo" title={t.audience.title}>
+    <p>{t.audience.body}</p>
+  </Section>
+
+  <Section id="jak-to-dziala" title={t.howItWorks.title}>
+    <ol class="steps">
+      {t.howItWorks.steps.map((step) => (
+        <li>
+          <strong>{step.title}</strong> {step.body}
+        </li>
+      ))}
+    </ol>
+  </Section>
+
+  <Section id="hackathon" eyebrow={t.hackathon.eyebrow} title={t.hackathon.title}>
+    <Card>
+      <p>{t.hackathon.body}</p>
+      <div>
+        <Button href="/hackathon">{t.hackathon.cta}</Button>
+      </div>
+    </Card>
+  </Section>
+
+  <Section id="kontakt" title={t.contact.title}>
+    <p>
+      {t.contact.body} <EmailLink />
+    </p>
+  </Section>
+</BaseLayout>
+
+<style>
+  .steps {
+    display: grid;
+    gap: var(--tk-space-3);
+    padding-left: var(--tk-space-5);
+  }
+
+  .steps li::marker {
+    color: var(--tk-accent);
+    font-weight: var(--tk-weight-bold);
+  }
+</style>

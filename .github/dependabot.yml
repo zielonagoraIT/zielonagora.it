@@ -1,0 +1,28 @@
+version: 2
+updates:
+  # Paczki npm: raz w tygodniu, zgrupowane w jeden PR (drobne) + osobno duże wersje
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Europe/Warsaw
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      zaleznosci:
+        update-types: [minor, patch]
+
+  # Akcje GitHuba (przypięte do SHA w workflowach)
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Europe/Warsaw
+    commit-message:
+      prefix: "chore(ci)"
+    groups:
+      akcje:
+        patterns: ["*"]

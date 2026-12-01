@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Zgłoszenie podatności (prywatnie)
+    url: https://github.com/zielonagoraIT/zielonagora.it/security/advisories/new
+    about: Podatności zgłaszaj prywatnie, nie w publicznym issue. Szczegóły w SECURITY.md.
+  - name: Spotkania i zapisy
+    url: https://luma.com/zielonagoraIT
+    about: Pytania o spotkania i wydarzenia, nie o stronę.

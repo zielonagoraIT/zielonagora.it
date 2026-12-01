@@ -1,0 +1,18 @@
+---
+/**
+ * Vercel Web Analytics: liczenie odwiedzin bez cookies.
+ *
+ * Renderowane tylko przy buildzie na Vercelu (zmienna VERCEL=1). Skrypt
+ * /_vercel/insights/script.js istnieje wyłącznie tam: lokalnie, w testach
+ * i w Lighthouse CI dawałby błąd 404 w konsoli.
+ *
+ * inject() ładuje skrypt z tej samej domeny (zgodne z CSP script-src 'self')
+ * i liczy odwiedziny po adresie z paska przeglądarki (/o-stronie, nie /o-stronie.html).
+ */
+---
+
+<script>
+  import { inject } from "@vercel/analytics";
+
+  inject();
+</script>

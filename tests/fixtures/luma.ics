@@ -1,0 +1,43 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Luma//zielonagora.IT//EN
+X-WR-CALNAME:zielonagora.IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+DTSTART:20261007T160000Z
+DTEND:20261007T180000Z
+UID:evt-gIxrHoRgzMLeSuZ@events.lu.ma
+SUMMARY:zielonagora.IT #0: "Morning loop, czyli jak nauczyłem agenta prac
+ ować za mnie."
+DESCRIPTION:Get up-to-date information at: https://luma.com/c6t4nrz8\n\nAd
+ dress:\nMiasto food & friends\n(ex Jazzgot)\nZielona Góra, Poland
+LOCATION:Miasto food & friends, al. Niepodległości 25, 65-048 Zielona G
+ óra, Poland
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261118T170000Z
+DTEND:20261118T200000Z
+UID:evt-JnVqH9G9VoHGkLm@events.lu.ma
+SUMMARY:zielonagora.IT #1: AI\, produkt i design bez „to zależy” (Bres
+ lau Edition)
+DESCRIPTION:Get up-to-date information at: https://luma.com/tbatsjl2
+LOCATION:Miasto food & friends\, Zielona Góra
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261215T170000Z
+DTEND:20261215T190000Z
+UID:evt-odwolane@events.lu.ma
+SUMMARY:Odwołane spotkanie
+DESCRIPTION:https://luma.com/odwolane
+STATUS:CANCELLED
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270110T170000Z
+DTEND:20270110T190000Z
+UID:evt-bez-linku@events.lu.ma
+SUMMARY:Wydarzenie bez linku do zapisów
+END:VEVENT
+END:VCALENDAR

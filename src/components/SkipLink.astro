@@ -1,0 +1,32 @@
+---
+/** Pierwszy element strony dla klawiatury: pomija nagłówek (WCAG 2.4.1). */
+interface Props {
+  target: string;
+  label: string;
+}
+
+const { target, label } = Astro.props;
+---
+
+<a class="skip-link" href={`#${target}`}>
+  {label}
+</a>
+
+<style>
+  .skip-link {
+    position: absolute;
+    top: var(--tk-space-2);
+    left: var(--tk-space-2);
+    z-index: 100;
+    padding: var(--tk-space-3) var(--tk-space-4);
+    background: var(--tk-accent);
+    color: var(--tk-on-accent);
+    font-weight: var(--tk-weight-bold);
+    border-radius: var(--tk-radius-sm);
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus {
+    transform: none;
+  }
+</style>

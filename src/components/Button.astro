@@ -1,0 +1,73 @@
+---
+/**
+ * Przycisk w dwóch wariantach.
+ * Z `href` renderuje link <a> (nawigacja), bez `href` prawdziwy <button> (akcja).
+ * Dzięki temu semantyka zawsze zgadza się z tym, co element robi.
+ */
+import type { HTMLAttributes } from "astro/types";
+
+type Variant = "primary" | "secondary";
+
+type Props = (HTMLAttributes<"a"> | HTMLAttributes<"button">) & {
+  variant?: Variant;
+  href?: string;
+};
+
+const { variant = "primary", href, class: className, ...rest } = Astro.props;
+const classes = ["button", `button--${variant}`, className];
+---
+
+{href ? (
+  <a href={href} class:list={classes} {...(rest as HTMLAttributes<"a">)}>
+    <slot />
+  </a>
+) : (
+  <button type="button" class:list={classes} {...(rest as HTMLAttributes<"button">)}>
+    <slot />
+  </button>
+)}
+
+<style>
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--tk-space-2);
+    min-height: var(--tk-target-min);
+    padding: var(--tk-space-2) var(--tk-space-5);
+    border: 2px solid transparent;
+    border-radius: var(--tk-radius-md);
+    font: inherit;
+    font-weight: var(--tk-weight-bold);
+    line-height: var(--tk-leading-tight);
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color var(--tk-duration-fast) var(--tk-ease),
+      border-color var(--tk-duration-fast) var(--tk-ease),
+      color var(--tk-duration-fast) var(--tk-ease);
+  }
+
+  .button--primary {
+    background-color: var(--tk-accent);
+    color: var(--tk-on-accent);
+  }
+
+  /* Najechanie: odwrócenie kolorów (obrys zostaje w kolorze akcentu) */
+  .button--primary:hover {
+    background-color: var(--tk-bg);
+    border-color: var(--tk-accent);
+    color: var(--tk-accent);
+  }
+
+  .button--secondary {
+    background-color: transparent;
+    border-color: var(--tk-border-strong);
+    color: var(--tk-text);
+  }
+
+  .button--secondary:hover {
+    border-color: var(--tk-accent);
+  }
+</style>

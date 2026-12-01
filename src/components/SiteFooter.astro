@@ -1,0 +1,95 @@
+---
+import { SITE } from "../config/site";
+import { getDictionary } from "../i18n";
+import Icon from "./Icon.astro";
+
+const t = getDictionary(Astro.currentLocale).footer;
+
+const LINKS = [
+  { href: "/o-stronie", label: t.about },
+  { href: "/design-system", label: t.designSystem },
+  { href: "/polityka-prywatnosci", label: t.privacyPolicy },
+];
+---
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__about">
+      <p>{t.tagline}</p>
+      <p class="site-footer__meta">{t.meta}</p>
+    </div>
+
+    <nav aria-label={t.navLabel}>
+      <ul class="site-footer__links">
+        {LINKS.map((link) => (
+          <li>
+            <a href={link.href}>{link.label}</a>
+          </li>
+        ))}
+        <li>
+          <a href={SITE.repoUrl} aria-label={t.githubLabel}>
+            <Icon name="github" />
+            {t.github}
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--tk-border);
+    color: var(--tk-text-muted);
+    font-size: var(--tk-text-sm);
+  }
+
+  /* Mobile: jedna kolumna. Szerzej: opis po lewej, linki po prawej. */
+  .site-footer__inner {
+    max-width: var(--tk-container-max);
+    margin-inline: auto;
+    padding: var(--tk-space-6) var(--tk-container-padding);
+    display: grid;
+    gap: var(--tk-space-4);
+  }
+
+  @media (min-width: 48rem) {
+    .site-footer__inner {
+      grid-template-columns: 1fr auto;
+      align-items: center;
+    }
+  }
+
+  .site-footer__about {
+    display: grid;
+    gap: var(--tk-space-1);
+  }
+
+  .site-footer__meta {
+    font-size: var(--tk-text-sm);
+  }
+
+  .site-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--tk-space-5);
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Linki w nawigacji stopki: spokojne, bez podkreślenia (kontekst „menu”, WCAG 1.4.1).
+     Cel dotykowy jak w menu głównym (WCAG 2.5.8). */
+  .site-footer__links a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--tk-space-2);
+    min-height: var(--tk-target-min);
+    color: var(--tk-text-muted);
+    text-decoration: none;
+  }
+
+  .site-footer__links a:hover {
+    color: var(--tk-accent);
+    text-decoration: underline;
+  }
+</style>
