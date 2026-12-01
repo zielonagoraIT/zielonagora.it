@@ -1,4 +1,5 @@
 ---
+import Link from "../components/Link.astro";
 import EmailLink from "../components/EmailLink.astro";
 import { SITE } from "../config/site";
 import { getDictionary } from "../i18n";
@@ -11,7 +12,7 @@ const t = getDictionary(Astro.currentLocale).privacy;
   <div class="policy">
     <p>{t.body}</p>
     <p>
-      {t.luma} <a href={SITE.lumaPrivacyUrl}>{t.lumaPolicyLink}</a>.
+      {t.luma} <Link href={SITE.lumaPrivacyUrl}>{t.lumaPolicyLink}</Link>.
     </p>
     <p>
       {t.contact} <EmailLink />

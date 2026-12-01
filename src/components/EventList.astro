@@ -1,4 +1,5 @@
 ---
+import Link from "./Link.astro";
 /**
  * Lista wydarzeń z Luma, wyrenderowana przy buildzie jako zwykły HTML.
  * Wariant „upcoming”: link „Zapisz się”. Wariant „past”: link „Szczegóły na Luma”.
@@ -41,10 +42,10 @@ const dateFormat = new Intl.DateTimeFormat("pl-PL", {
         </p>
         {event.location && <p class="event__meta">{event.location}</p>}
         <p>
-          <a href={event.url}>
+          <Link href={event.url}>
             {linkText}
             <span class="visually-hidden">: {event.title}</span>
-          </a>
+          </Link>
         </p>
       </li>
     ))}

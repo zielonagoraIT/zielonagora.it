@@ -10,6 +10,10 @@ export const pl = {
     ogImageAlt: "Logo zielonagora.it, zielony napis na czarnym tle",
   },
   skipLink: "Przejdź do treści",
+  a11y: {
+    /** Dopisek dla czytnika ekranu przy linkach otwieranych w nowej karcie. */
+    newTab: "(otwiera się w nowej karcie)",
+  },
   header: {
     homeLabel: "zielonagora.it, strona główna",
     navLabel: "Menu główne",

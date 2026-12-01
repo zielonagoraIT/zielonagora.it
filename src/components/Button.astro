@@ -5,6 +5,8 @@
  * Dzięki temu semantyka zawsze zgadza się z tym, co element robi.
  */
 import type { HTMLAttributes } from "astro/types";
+import { getDictionary } from "../i18n";
+import { externalAttrs, isExternal } from "../lib/links";
 
 type Variant = "primary" | "secondary";
 
@@ -15,11 +17,15 @@ type Props = (HTMLAttributes<"a"> | HTMLAttributes<"button">) & {
 
 const { variant = "primary", href, class: className, ...rest } = Astro.props;
 const classes = ["button", `button--${variant}`, className];
+// Link poza stronę: nowa karta + dopisek dla czytnika ekranu (jak w Link.astro)
+const external = href !== undefined && isExternal(href);
+const newTabHint = getDictionary(Astro.currentLocale).a11y.newTab;
 ---
 
 {href ? (
-  <a href={href} class:list={classes} {...(rest as HTMLAttributes<"a">)}>
+  <a href={href} class:list={classes} {...externalAttrs(href)} {...(rest as HTMLAttributes<"a">)}>
     <slot />
+    {external && <span class="visually-hidden"> {newTabHint}</span>}
   </a>
 ) : (
   <button type="button" class:list={classes} {...(rest as HTMLAttributes<"button">)}>

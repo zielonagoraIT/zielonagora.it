@@ -1,4 +1,5 @@
 ---
+import Link from "../components/Link.astro";
 import DsColors from "../components/design-system/DsColors.astro";
 import DsComponents from "../components/design-system/DsComponents.astro";
 import DsContentComponents from "../components/design-system/DsContentComponents.astro";
@@ -12,7 +13,7 @@ const t = getDictionary(Astro.currentLocale).designSystem;
 
 <ContentPage title={t.title} description={t.description} lead={t.lead}>
   <p slot="intro">
-    <a href={`${SITE.repoUrl}/tree/main/src/components`}>{t.sourceLink}</a>
+    <Link href={`${SITE.repoUrl}/tree/main/src/components`}>{t.sourceLink}</Link>
   </p>
 
   <section aria-labelledby="zasady">

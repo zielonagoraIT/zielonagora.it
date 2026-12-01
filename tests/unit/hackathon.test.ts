@@ -41,6 +41,17 @@ describe("renderReadme", () => {
     expect(html).toMatch(/href="#(user-content-)?termin"/);
     expect(html).toContain(`src="https://raw.githubusercontent.com/${REPO}/HEAD/img/logo.png"`);
   });
+
+  it("linki zewnętrzne: nowa karta + dopisek dla czytnika ekranu; wewnętrzne bez zmian", async () => {
+    const html = await renderReadme(
+      "[Luma](https://luma.com/x) [Strona](https://zielonagora.it)",
+      REPO,
+    );
+    expect(html).toContain(
+      '<a href="https://luma.com/x" target="_blank" rel="noopener">Luma<span class="visually-hidden"> (otwiera się w nowej karcie)</span></a>',
+    );
+    expect(html).toContain('<a href="https://zielonagora.it">Strona</a>');
+  });
 });
 
 describe("fetchHackathonReadme", () => {
