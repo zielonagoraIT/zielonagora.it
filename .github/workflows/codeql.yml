@@ -17,6 +17,8 @@ jobs:
     permissions:
       contents: read
       security-events: write
+      # Odczyt danych o przebiegu workflowu (wymagane w repozytoriach prywatnych)
+      actions: read
     strategy:
       fail-fast: false
       matrix:
