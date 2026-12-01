@@ -13,6 +13,11 @@ updates:
     groups:
       zaleznosci:
         update-types: [minor, patch]
+    ignore:
+      # TypeScript 7 nie jest jeszcze obsługiwany przez @astrojs/check i typescript-eslint
+      # (wymagają TypeScript < 7). Usuń ten wyjątek, gdy obsłużą wersję 7.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
 
   # Akcje GitHuba (przypięte do SHA w workflowach)
   - package-ecosystem: github-actions
