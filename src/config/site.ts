@@ -12,7 +12,7 @@ export const SITE = {
   /** ID kalendarza Luma (z kodu strony luma.com/zielonagoraIT). Służy do kanału iCal i osadzenia. */
   lumaCalendarId: "cal-6ydonZVaVn7A47L",
   // `as string`: wartość może być pusta (wtedy przycisk i ikona Discorda się nie renderują)
-  discordUrl: "https://discord.gg/edHhY57MR" as string,
+  discordUrl: "https://discord.gg/XEVzUh9hnn" as string,
   /**
    * Adres kontaktowy w częściach. Pełny adres składa przeglądarka (src/lib/email.ts),
    * dzięki czemu nie pojawia się w zbudowanym HTML.

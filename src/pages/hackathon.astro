@@ -1,4 +1,5 @@
 ---
+import Link from "../components/Link.astro";
 import Card from "../components/Card.astro";
 import Prose from "../components/Prose.astro";
 import { SITE } from "../config/site";
@@ -23,7 +24,7 @@ const readmeHtml = await getHackathonContent(SITE.hackathonRepo);
   <Card>
     <h2>{t.notifyTitle}</h2>
     <p>
-      <a href={SITE.lumaUrl}>{t.notifyBody}</a>
+      <Link href={SITE.lumaUrl}>{t.notifyBody}</Link>
     </p>
   </Card>
   <p class="muted">{t.organizers}</p>

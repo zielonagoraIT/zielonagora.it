@@ -1,6 +1,7 @@
 ---
 import { SITE } from "../config/site";
 import { getDictionary } from "../i18n";
+import { externalAttrs } from "../lib/links";
 import { pagePath } from "../lib/paths";
 import Icon from "./Icon.astro";
 import Wordmark from "./Wordmark.astro";
@@ -30,16 +31,28 @@ const current = (href: string) => (path === href ? "page" : undefined);
         </li>
         {SITE.discordUrl && (
           <li>
-            <a class="site-nav__link site-nav__icon" href={SITE.discordUrl}>
+            <a
+              class="site-nav__link site-nav__icon"
+              href={SITE.discordUrl}
+              {...externalAttrs(SITE.discordUrl)}
+            >
               <Icon name="discord" />
-              <span class="visually-hidden">{t.header.discord}</span>
+              <span class="visually-hidden">
+                {t.header.discord} {t.a11y.newTab}
+              </span>
             </a>
           </li>
         )}
         <li>
-          <a class="site-nav__link site-nav__icon" href={SITE.repoUrl}>
+          <a
+            class="site-nav__link site-nav__icon"
+            href={SITE.repoUrl}
+            {...externalAttrs(SITE.repoUrl)}
+          >
             <Icon name="github" />
-            <span class="visually-hidden">{t.header.github}</span>
+            <span class="visually-hidden">
+              {t.header.github} {t.a11y.newTab}
+            </span>
           </a>
         </li>
       </ul>

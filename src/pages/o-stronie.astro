@@ -1,4 +1,5 @@
 ---
+import Link from "../components/Link.astro";
 import { SITE } from "../config/site";
 import { getDictionary } from "../i18n";
 import ContentPage from "../layouts/ContentPage.astro";
@@ -36,7 +37,7 @@ const LINKS = [
     <ul class="links">
       {LINKS.map((link) => (
         <li>
-          <a href={link.href}>{link.label}</a>
+          <Link href={link.href}>{link.label}</Link>
         </li>
       ))}
     </ul>

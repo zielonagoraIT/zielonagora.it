@@ -9,6 +9,8 @@ import remarkGfm from "remark-gfm";
 import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
+import { getDictionary } from "../i18n";
+import { externalAttrs, isExternal } from "./links";
 
 /**
  * Pobiera README przez publiczne API GitHuba.
@@ -72,6 +74,7 @@ function transform(node: Root | RootContent | ElementContent, repo: string): voi
     if (node.tagName === "table") node.properties["tabIndex"] = 0;
     absolutizeUrl(node, "href", `https://github.com/${repo}/blob/HEAD/`);
     absolutizeUrl(node, "src", `https://raw.githubusercontent.com/${repo}/HEAD/`);
+    openExternalInNewTab(node);
   }
   if ("children" in node) {
     for (const child of node.children) transform(child, repo);
@@ -90,4 +93,17 @@ function absolutizeUrl(node: Element, attribute: "href" | "src", base: string): 
   if (typeof value !== "string" || value === "") return;
   if (/^([a-z][a-z0-9+.-]*:|#|\/\/)/i.test(value)) return; // bezwzględny, kotwica, //host
   node.properties[attribute] = new URL(value.replace(/^\//, ""), base).href;
+}
+
+/** Jak w Link.astro: link zewnętrzny w nowej karcie + dopisek dla czytnika ekranu. */
+function openExternalInNewTab(node: Element): void {
+  const href = node.properties["href"];
+  if (node.tagName !== "a" || typeof href !== "string" || !isExternal(href)) return;
+  Object.assign(node.properties, externalAttrs(href));
+  node.children.push({
+    type: "element",
+    tagName: "span",
+    properties: { className: ["visually-hidden"] },
+    children: [{ type: "text", value: ` ${getDictionary(undefined).a11y.newTab}` }],
+  });
 }

@@ -1,0 +1,24 @@
+---
+/**
+ * Link tekstowy. Link poza zielonagora.it otwiera się w nowej karcie, a czytnik ekranu
+ * słyszy o tym dopisek (bez ostrzeżenia nowa karta dezorientuje: „wstecz” przestaje działać).
+ * Jeśli link ma aria-label, dopisek trafia do niego (aria-label zastępuje treść linku).
+ */
+import type { HTMLAttributes } from "astro/types";
+import { getDictionary } from "../i18n";
+import { externalAttrs, isExternal } from "../lib/links";
+
+interface Props extends HTMLAttributes<"a"> {
+  href: string;
+}
+
+const { href, "aria-label": ariaLabel, ...rest } = Astro.props;
+const hint = getDictionary(Astro.currentLocale).a11y.newTab;
+const external = isExternal(href);
+const label = ariaLabel && external ? `${ariaLabel} ${hint}` : ariaLabel;
+---
+
+<a href={href} {...externalAttrs(href)} aria-label={label} {...rest}>
+  <slot />
+  {external && !ariaLabel && <span class="visually-hidden"> {hint}</span>}
+</a>

@@ -1,4 +1,5 @@
 ---
+import Link from "../components/Link.astro";
 import Button from "../components/Button.astro";
 import Card from "../components/Card.astro";
 import EventList from "../components/EventList.astro";
@@ -35,7 +36,7 @@ const nextTitle = upcoming.length > 1 ? t.nextTitlePlural : t.nextTitle;
       <>
         <EventList events={upcoming} label={nextTitle} />
         <p>
-          <a href={SITE.lumaUrl}>{t.lumaLink}</a>
+          <Link href={SITE.lumaUrl}>{t.lumaLink}</Link>
         </p>
         <p class="muted">{t.subscribe}</p>
         <LumaEmbed />

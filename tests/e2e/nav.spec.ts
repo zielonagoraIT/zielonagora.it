@@ -68,8 +68,8 @@ test.describe("menu główne", () => {
       "zielonagora.it",
       "Hackathon",
       "Kalendarz",
-      ...(SITE.discordUrl ? ["Discord zielonagora.IT"] : []),
-      "Kod strony na GitHubie",
+      ...(SITE.discordUrl ? ["Discord zielonagora.IT (otwiera się w nowej karcie)"] : []),
+      "Kod strony na GitHubie (otwiera się w nowej karcie)",
     ];
     await page.goto("/");
     const names: string[] = [];
@@ -78,7 +78,8 @@ test.describe("menu główne", () => {
       names.push(
         await page.evaluate(() => {
           const el = document.activeElement;
-          return el?.getAttribute("aria-label") ?? el?.textContent?.trim() ?? "";
+          const text = el?.getAttribute("aria-label") ?? el?.textContent ?? "";
+          return text.replace(/\s+/g, " ").trim();
         }),
       );
     }

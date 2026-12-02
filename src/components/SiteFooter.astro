@@ -1,9 +1,11 @@
 ---
 import { SITE } from "../config/site";
 import { getDictionary } from "../i18n";
+import { externalAttrs } from "../lib/links";
 import Icon from "./Icon.astro";
 
 const t = getDictionary(Astro.currentLocale).footer;
+const newTabHint = getDictionary(Astro.currentLocale).a11y.newTab;
 
 const LINKS = [
   { href: "/o-stronie", label: t.about },
@@ -27,7 +29,11 @@ const LINKS = [
           </li>
         ))}
         <li>
-          <a href={SITE.repoUrl} aria-label={t.githubLabel}>
+          <a
+            href={SITE.repoUrl}
+            {...externalAttrs(SITE.repoUrl)}
+            aria-label={`${t.githubLabel} ${newTabHint}`}
+          >
             <Icon name="github" />
             {t.github}
           </a>
