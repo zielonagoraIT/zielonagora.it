@@ -9,6 +9,8 @@ import Wordmark from "../Wordmark.astro";
 const t = getDictionary(Astro.currentLocale).home.hero;
 // Discord to główne wezwanie do działania. Dopóki nie ma linku, główny jest przycisk spotkań.
 const hasDiscord = SITE.discordUrl !== "";
+// Tymczasowo: przycisk widoczny, ale nieaktywny (bez linku)
+const discordLive = hasDiscord && !SITE.discordComingSoon;
 ---
 
 <div class="hero">
@@ -19,13 +21,19 @@ const hasDiscord = SITE.discordUrl !== "";
     <p class="hero__lead">{t.lead}</p>
     <p>{t.body}</p>
     <div class="hero__actions">
-      {hasDiscord && (
+      {discordLive && (
         <Button href={SITE.discordUrl}>
           <Icon name="discord" />
           {t.ctaDiscord}
         </Button>
       )}
-      <Button href="/kalendarz" variant={hasDiscord ? "secondary" : "primary"}>
+      {hasDiscord && SITE.discordComingSoon && (
+        <Button variant="secondary" disabled>
+          <Icon name="discord" />
+          {t.ctaDiscord}: <span lang="en">{t.ctaDiscordSoon}</span>
+        </Button>
+      )}
+      <Button href="/kalendarz" variant={discordLive ? "secondary" : "primary"}>
         {t.ctaEvents}
       </Button>
     </div>

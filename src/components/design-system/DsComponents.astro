@@ -40,6 +40,15 @@ import DsExample from "./DsExample.astro";
     Dołącz do Discorda
   </Button>
 </DsExample>
+<DsExample
+  title="Nieaktywny (np. „Coming Soon”)"
+  code={`<Button variant="secondary" disabled>…</Button>`}
+>
+  <Button variant="secondary" disabled>
+    <Icon name="discord" />
+    Dołącz do Discorda: <span lang="en">Coming Soon</span>
+  </Button>
+</DsExample>
 
 <h3>Card</h3>
 <DsExample title="Wyróżnione pole na tle --tk-surface" code={`<Card>…</Card>`}>

@@ -13,6 +13,8 @@ export const SITE = {
   lumaCalendarId: "cal-6ydonZVaVn7A47L",
   // `as string`: wartość może być pusta (wtedy przycisk i ikona Discorda się nie renderują)
   discordUrl: "https://discord.gg/XEVzUh9hnn" as string,
+  /** Tymczasowo: przycisk Discorda na stronie głównej nieaktywny, z napisem „Coming Soon”. */
+  discordComingSoon: true as boolean,
   /**
    * Adres kontaktowy w częściach. Pełny adres składa przeglądarka (src/lib/email.ts),
    * dzięki czemu nie pojawia się w zbudowanym HTML.
