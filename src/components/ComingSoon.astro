@@ -1,0 +1,48 @@
+---
+/**
+ * Tooltip „Coming Soon” dla przycisku, który jeszcze nic nie robi.
+ * Natywny popover: działa bez JS, Esc albo kliknięcie obok go zamyka.
+ * Przycisk: `popovertarget={id}` i `style={`anchor-name: --${id}`}` (kotwica pozycji).
+ */
+import { getDictionary } from "../i18n";
+
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+const t = getDictionary(Astro.currentLocale);
+---
+
+<p id={id} class="coming-soon" popover="auto" lang="en" style={`position-anchor: --${id}`}>
+  {t.comingSoon}
+</p>
+
+<style>
+  /*
+   * Nad przyciskiem, a gdy brak tam miejsca, pod nim.
+   * Odwrócone kolory (--tk-text na --tk-bg ma sprawdzony kontrast w obie strony).
+   */
+  .coming-soon {
+    inset: auto;
+    margin: var(--tk-space-2) 0;
+    position-area: top;
+    position-try-fallbacks: flip-block;
+    padding: var(--tk-space-1) var(--tk-space-3);
+    border: 0;
+    border-radius: var(--tk-radius-sm);
+    background-color: var(--tk-text);
+    color: var(--tk-bg);
+    font-size: var(--tk-text-sm);
+    font-weight: var(--tk-weight-bold);
+  }
+
+  /* Przeglądarka bez pozycjonowania kotwicą: komunikat u dołu ekranu */
+  @supports not (position-area: top) {
+    .coming-soon {
+      inset: auto auto var(--tk-space-5) 50%;
+      translate: -50% 0;
+      margin: 0;
+    }
+  }
+</style>

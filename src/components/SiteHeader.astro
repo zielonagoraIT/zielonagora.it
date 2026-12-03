@@ -3,6 +3,7 @@ import { SITE } from "../config/site";
 import { getDictionary } from "../i18n";
 import { externalAttrs } from "../lib/links";
 import { pagePath } from "../lib/paths";
+import ComingSoon from "./ComingSoon.astro";
 import Icon from "./Icon.astro";
 import Wordmark from "./Wordmark.astro";
 
@@ -29,7 +30,21 @@ const current = (href: string) => (path === href ? "page" : undefined);
             {t.header.calendar}
           </a>
         </li>
-        {SITE.discordUrl && (
+        {SITE.discordUrl && SITE.discordComingSoon && (
+          <li>
+            <button
+              type="button"
+              class="site-nav__link site-nav__icon"
+              popovertarget="discord-soon-nav"
+              style="anchor-name: --discord-soon-nav"
+            >
+              <Icon name="discord" />
+              <span class="visually-hidden">{t.header.discord}</span>
+            </button>
+            <ComingSoon id="discord-soon-nav" />
+          </li>
+        )}
+        {SITE.discordUrl && !SITE.discordComingSoon && (
           <li>
             <a
               class="site-nav__link site-nav__icon"
@@ -102,6 +117,13 @@ const current = (href: string) => (path === href ? "page" : undefined);
     color: var(--tk-text);
     text-decoration: none;
     border-radius: var(--tk-radius-sm);
+  }
+
+  button.site-nav__link {
+    border: 0;
+    background: none;
+    font: inherit;
+    cursor: pointer;
   }
 
   .site-nav__link:hover {

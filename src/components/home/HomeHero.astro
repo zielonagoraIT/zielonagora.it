@@ -2,6 +2,7 @@
 import { SITE } from "../../config/site";
 import { getDictionary } from "../../i18n";
 import Button from "../Button.astro";
+import ComingSoon from "../ComingSoon.astro";
 import Container from "../Container.astro";
 import Icon from "../Icon.astro";
 import Wordmark from "../Wordmark.astro";
@@ -25,16 +26,14 @@ const hasDiscord = SITE.discordUrl !== "";
           {t.ctaDiscord}
         </Button>
       )}
-      {/* Tymczasowo: zamiast linku przycisk pokazuje komunikat. Natywny popover, działa bez JS. */}
+      {/* Tymczasowo: zamiast linku przycisk pokazuje tooltip „Coming Soon” */}
       {hasDiscord && SITE.discordComingSoon && (
         <>
-          <Button popovertarget="discord-soon">
+          <Button popovertarget="discord-soon" style="anchor-name: --discord-soon">
             <Icon name="discord" />
             {t.ctaDiscord}
           </Button>
-          <p id="discord-soon" class="hero__soon" popover="auto" lang="en">
-            {t.ctaDiscordSoon}
-          </p>
+          <ComingSoon id="discord-soon" />
         </>
       )}
       <Button href="/kalendarz" variant={hasDiscord ? "secondary" : "primary"}>
@@ -63,39 +62,5 @@ const hasDiscord = SITE.discordUrl !== "";
     display: flex;
     flex-wrap: wrap;
     gap: var(--tk-space-3);
-  }
-
-  /* Przycisk to kotwica dla komunikatu „Coming Soon” */
-  .hero__actions :global(.button[popovertarget]) {
-    anchor-name: --discord-button;
-  }
-
-  /*
-   * Tooltip nad przyciskiem; Esc albo kliknięcie obok go zamyka.
-   * Gdy nad przyciskiem brak miejsca, pokazuje się pod nim.
-   * Odwrócone kolory (--tk-text na --tk-bg ma sprawdzony kontrast w obie strony).
-   */
-  .hero__soon {
-    inset: auto;
-    margin: 0 0 var(--tk-space-2);
-    position-anchor: --discord-button;
-    position-area: top;
-    position-try-fallbacks: flip-block;
-    padding: var(--tk-space-1) var(--tk-space-3);
-    border: 0;
-    border-radius: var(--tk-radius-sm);
-    background-color: var(--tk-text);
-    color: var(--tk-bg);
-    font-size: var(--tk-text-sm);
-    font-weight: var(--tk-weight-bold);
-  }
-
-  /* Przeglądarka bez pozycjonowania kotwicą: komunikat u dołu ekranu */
-  @supports not (position-area: top) {
-    .hero__soon {
-      inset: auto auto var(--tk-space-5) 50%;
-      translate: -50% 0;
-      margin: 0;
-    }
   }
 </style>

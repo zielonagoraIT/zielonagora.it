@@ -23,8 +23,15 @@ test.describe("menu główne", () => {
     await page.goto("/");
     const discord = page
       .getByRole("navigation", { name: "Menu główne" })
-      .getByRole("link", { name: "Discord zielonagora.IT" });
-    if (SITE.discordUrl) {
+      .getByRole(SITE.discordComingSoon ? "button" : "link", { name: "Discord zielonagora.IT" });
+    if (SITE.discordUrl && SITE.discordComingSoon) {
+      const soon = page.locator("#discord-soon-nav");
+      await expect(soon).toBeHidden();
+      await discord.click();
+      await expect(soon).toBeVisible();
+      await page.keyboard.press("Escape");
+      await expect(soon).toBeHidden();
+    } else if (SITE.discordUrl) {
       await expect(discord).toHaveAttribute("href", SITE.discordUrl);
     } else {
       await expect(discord).toHaveCount(0);
@@ -68,7 +75,13 @@ test.describe("menu główne", () => {
       "zielonagora.it",
       "Hackathon",
       "Kalendarz",
-      ...(SITE.discordUrl ? ["Discord zielonagora.IT (otwiera się w nowej karcie)"] : []),
+      ...(SITE.discordUrl
+        ? [
+            SITE.discordComingSoon
+              ? "Discord zielonagora.IT"
+              : "Discord zielonagora.IT (otwiera się w nowej karcie)",
+          ]
+        : []),
       "Kod strony na GitHubie (otwiera się w nowej karcie)",
     ];
     await page.goto("/");

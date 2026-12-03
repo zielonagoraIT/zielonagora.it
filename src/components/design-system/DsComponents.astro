@@ -2,6 +2,7 @@
 /** Komponenty bazowe we wszystkich wariantach. Podgląd to prawdziwe komponenty strony. */
 import Button from "../Button.astro";
 import Card from "../Card.astro";
+import ComingSoon from "../ComingSoon.astro";
 import EmailLink from "../EmailLink.astro";
 import Icon from "../Icon.astro";
 import Wordmark from "../Wordmark.astro";
@@ -39,6 +40,23 @@ import DsExample from "./DsExample.astro";
     <Icon name="discord" />
     Dołącz do Discorda
   </Button>
+</DsExample>
+
+<h3>ComingSoon</h3>
+<p>
+  Tooltip dla przycisku, który jeszcze nic nie robi. Otwiera się po kliknięciu, bez JavaScriptu
+  (natywny popover).
+</p>
+<DsExample
+  title="Kliknij przycisk"
+  code={`<Button popovertarget="x" style="anchor-name: --x">…</Button>
+<ComingSoon id="x" />`}
+>
+  <Button popovertarget="ds-coming-soon" style="anchor-name: --ds-coming-soon">
+    <Icon name="discord" />
+    Dołącz do Discorda
+  </Button>
+  <ComingSoon id="ds-coming-soon" />
 </DsExample>
 
 <h3>Card</h3>

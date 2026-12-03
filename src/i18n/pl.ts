@@ -14,6 +14,8 @@ export const pl = {
     /** Dopisek dla czytnika ekranu przy linkach otwieranych w nowej karcie. */
     newTab: "(otwiera się w nowej karcie)",
   },
+  /** Tooltip przycisku, który jeszcze nic nie robi (np. Discord przed startem). */
+  comingSoon: "Coming Soon",
   header: {
     homeLabel: "zielonagora.it, strona główna",
     navLabel: "Menu główne",
@@ -48,7 +50,6 @@ export const pl = {
       body: "Spotykamy się, żeby rozmawiać o AI, produkcie, kodzie, designie i biznesie. Bez sprzedawania, bez sztywnych prezentacji. Jedyny warunek: chcesz pogadać.",
       ctaEvents: "Kalendarz spotkań",
       ctaDiscord: "Dołącz do Discorda",
-      ctaDiscordSoon: "Coming Soon",
     },
     audience: {
       title: "Dla kogo",
