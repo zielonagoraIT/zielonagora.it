@@ -36,7 +36,17 @@ test("Discord jest głównym przyciskiem, gdy link jest w konfiguracji", async (
   const discord = page.getByRole("link", { name: "Dołącz do Discorda" });
   const events = page.getByRole("link", { name: "Kalendarz spotkań" });
 
-  if (SITE.discordUrl) {
+  if (SITE.discordUrl && SITE.discordComingSoon) {
+    const button = page.getByRole("button", { name: "Dołącz do Discorda" });
+    const soon = page.getByText("Coming Soon");
+    await expect(button).toHaveClass(/button--primary/);
+    await expect(events).toHaveClass(/button--secondary/);
+    await expect(soon).toBeHidden();
+    await button.click();
+    await expect(soon).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(soon).toBeHidden();
+  } else if (SITE.discordUrl) {
     await expect(discord).toHaveAttribute("href", SITE.discordUrl);
     await expect(discord).toHaveClass(/button--primary/);
     await expect(events).toHaveClass(/button--secondary/);

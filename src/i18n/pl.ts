@@ -48,6 +48,7 @@ export const pl = {
       body: "Spotykamy się, żeby rozmawiać o AI, produkcie, kodzie, designie i biznesie. Bez sprzedawania, bez sztywnych prezentacji. Jedyny warunek: chcesz pogadać.",
       ctaEvents: "Kalendarz spotkań",
       ctaDiscord: "Dołącz do Discorda",
+      ctaDiscordSoon: "Coming Soon",
     },
     audience: {
       title: "Dla kogo",
